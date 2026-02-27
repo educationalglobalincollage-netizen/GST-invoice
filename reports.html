@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - InvoiceHub Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body class="app-page">
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <div class="logo-icon">📊</div>
+                    <span class="logo-text">InvoiceHub</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+                <a href="invoice.html" class="nav-item">
+                    <span class="nav-icon">📄</span>
+                    <span class="nav-label">Invoices</span>
+                </a>
+                <a href="customers.html" class="nav-item">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-label">Customers</span>
+                </a>
+                <a href="products.html" class="nav-item">
+                    <span class="nav-icon">📦</span>
+                    <span class="nav-label">Products</span>
+                </a>
+                <a href="reports.html" class="nav-item active">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Reports</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Demo User</div>
+                        <div class="user-email" id="userEmail">demo@business.com</div>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="page-header">
+                <div class="header-left">
+                    <h1 class="page-title">Reports & Analytics</h1>
+                    <p class="page-subtitle">Detailed business insights and performance</p>
+                </div>
+                <div class="header-right">
+                    <select class="period-select" id="reportPeriod">
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month" selected>This Month</option>
+                        <option value="year">This Year</option>
+                    </select>
+                    <button class="btn-primary" id="downloadReportBtn">
+                        <span>📥</span> Download Report
+                    </button>
+                </div>
+            </header>
+
+            <!-- Report Summary Cards -->
+            <div class="report-summary">
+                <div class="summary-card">
+                    <div class="summary-header">
+                        <h3>Total Revenue</h3>
+                        <span class="summary-icon">💰</span>
+                    </div>
+                    <div class="summary-value" id="totalRevenue">₹0</div>
+                    <div class="summary-change positive">+12.5% from last period</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-header">
+                        <h3>Total Expenses</h3>
+                        <span class="summary-icon">💸</span>
+                    </div>
+                    <div class="summary-value" id="totalExpenses">₹0</div>
+                    <div class="summary-change negative">+5.2% from last period</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-header">
+                        <h3>Net Profit</h3>
+                        <span class="summary-icon">📈</span>
+                    </div>
+                    <div class="summary-value" id="netProfit">₹0</div>
+                    <div class="summary-change positive">+18.3% from last period</div>
+                </div>
+                <div class="summary-card">
+                    <div class="summary-header">
+                        <h3>GST Collected</h3>
+                        <span class="summary-icon">🏛️</span>
+                    </div>
+                    <div class="summary-value" id="gstCollected">₹0</div>
+                    <div class="summary-change">Total tax collected</div>
+                </div>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="dashboard-grid">
+                <div class="dashboard-card chart-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Revenue Trend</h3>
+                        <button class="btn-icon" title="Export">📊</button>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="revenueTrendChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="dashboard-card chart-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Profit vs Expenses</h3>
+                        <button class="btn-icon" title="Export">📊</button>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="profitExpenseChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="dashboard-card chart-card">
+                    <div class="card-header">
+                        <h3 class="card-title">GST Breakdown</h3>
+                        <button class="btn-icon" title="Export">📊</button>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="gstBreakdownChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="dashboard-card chart-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Top Selling Products</h3>
+                        <button class="btn-icon" title="Export">📊</button>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="topProductsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Reports Tables -->
+            <div class="reports-grid">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Recent Invoices</h3>
+                        <a href="invoice.html" class="card-link">View all →</a>
+                    </div>
+                    <div class="card-body">
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>Invoice #</th>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentInvoicesBody">
+                                <tr>
+                                    <td colspan="5" class="empty-state">No invoices found</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Top Customers</h3>
+                        <a href="customers.html" class="card-link">View all →</a>
+                    </div>
+                    <div class="card-body">
+                        <table class="report-table">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Invoices</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="topCustomersBody">
+                                <tr>
+                                    <td colspan="3" class="empty-state">No data available</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expense Tracker -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <h3 class="card-title">Expense Management</h3>
+                    <button class="btn-primary" id="addExpenseBtn">
+                        <span>➕</span> Add Expense
+                    </button>
+                </div>
+                <div class="card-body">
+                    <div class="expense-categories">
+                        <div class="expense-category">
+                            <div class="category-header">
+                                <span class="category-icon">🏢</span>
+                                <span class="category-name">Rent</span>
+                            </div>
+                            <div class="category-amount" id="rentExpense">₹0</div>
+                        </div>
+                        <div class="expense-category">
+                            <div class="category-header">
+                                <span class="category-icon">👥</span>
+                                <span class="category-name">Salary</span>
+                            </div>
+                            <div class="category-amount" id="salaryExpense">₹0</div>
+                        </div>
+                        <div class="expense-category">
+                            <div class="category-header">
+                                <span class="category-icon">⚡</span>
+                                <span class="category-name">Utilities</span>
+                            </div>
+                            <div class="category-amount" id="utilitiesExpense">₹0</div>
+                        </div>
+                        <div class="expense-category">
+                            <div class="category-header">
+                                <span class="category-icon">📦</span>
+                                <span class="category-name">Other</span>
+                            </div>
+                            <div class="category-amount" id="otherExpense">₹0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Expense Modal -->
+    <div id="expenseModal" class="modal" style="display: none;">
+        <div class="modal-content modal-small">
+            <div class="modal-header">
+                <h2>Add Expense</h2>
+                <button class="modal-close" id="closeExpenseModal">&times;</button>
+            </div>
+            <form id="expenseForm" class="modal-form">
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="expenseCategory" required>
+                        <option value="rent">Rent</option>
+                        <option value="salary">Salary</option>
+                        <option value="utilities">Utilities</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Amount (₹) *</label>
+                    <input type="number" id="expenseAmount" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Date *</label>
+                    <input type="date" id="expenseDate" required>
+                </div>
+                <div class="form-group full-width">
+                    <label>Description</label>
+                    <textarea id="expenseDescription" rows="2"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelExpenseBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Expense</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuth();
+
+        // Load data
+        const invoices = JSON.parse(localStorage.getItem('invoices') || '[]');
+        const expenses = JSON.parse(localStorage.getItem('expenses') || '[]');
+        const customers = JSON.parse(localStorage.getItem('customers') || '[]');
+
+        // Initialize
+        updateReportSummary();
+        initializeCharts();
+        displayRecentInvoices();
+        displayTopCustomers();
+        displayExpenseCategories();
+
+        // Event listeners with null checks
+        const addExpenseBtn = document.getElementById('addExpenseBtn');
+        const closeExpenseModalBtn = document.getElementById('closeExpenseModal');
+        const cancelExpenseBtn = document.getElementById('cancelExpenseBtn');
+        const expenseForm = document.getElementById('expenseForm');
+        const downloadReportBtn = document.getElementById('downloadReportBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const expenseDateInput = document.getElementById('expenseDate');
+        
+        if (addExpenseBtn) {
+            addExpenseBtn.addEventListener('click', openExpenseModal);
+            console.log('Add Expense button listener attached');
+        }
+        if (closeExpenseModalBtn) closeExpenseModalBtn.addEventListener('click', closeExpenseModal);
+        if (cancelExpenseBtn) cancelExpenseBtn.addEventListener('click', closeExpenseModal);
+        if (expenseForm) expenseForm.addEventListener('submit', saveExpense);
+        if (downloadReportBtn) downloadReportBtn.addEventListener('click', downloadReport);
+        if (logoutBtn) logoutBtn.addEventListener('click', logout);
+        if (expenseDateInput) expenseDateInput.value = new Date().toISOString().split('T')[0];
+
+        function updateReportSummary() {
+            const totalRevenue = invoices.reduce((sum, inv) => sum + (inv.grandTotal || 0), 0);
+            const totalExpenses = expenses.reduce((sum, exp) => sum + (exp.amount || 0), 0);
+            const netProfit = totalRevenue - totalExpenses;
+            const gstCollected = invoices.reduce((sum, inv) => sum + (inv.totalGST || 0), 0);
+
+            document.getElementById('totalRevenue').textContent = formatCurrency(totalRevenue);
+            document.getElementById('totalExpenses').textContent = formatCurrency(totalExpenses);
+            document.getElementById('netProfit').textContent = formatCurrency(netProfit);
+            document.getElementById('gstCollected').textContent = formatCurrency(gstCollected);
+        }
+
+        function initializeCharts() {
+            // Revenue Trend Chart
+            const revenueCtx = document.getElementById('revenueTrendChart').getContext('2d');
+            new Chart(revenueCtx, {
+                type: 'line',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    datasets: [{
+                        label: 'Revenue',
+                        data: [25000, 32000, 28000, 38000],
+                        borderColor: '#6B8E23',
+                        backgroundColor: 'rgba(107, 142, 35, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Profit vs Expense Chart
+            const profitCtx = document.getElementById('profitExpenseChart').getContext('2d');
+            new Chart(profitCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    datasets: [{
+                        label: 'Profit',
+                        data: [15000, 18000, 16000, 22000],
+                        backgroundColor: '#6B8E23'
+                    }, {
+                        label: 'Expenses',
+                        data: [10000, 14000, 12000, 16000],
+                        backgroundColor: '#D3D3D3'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+
+            // GST Breakdown Chart
+            const gstCtx = document.getElementById('gstBreakdownChart').getContext('2d');
+            new Chart(gstCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['5% GST', '12% GST', '18% GST', '28% GST'],
+                    datasets: [{
+                        data: [5000, 8000, 12000, 4000],
+                        backgroundColor: ['#6B8E23', '#8FBC8F', '#556B2F', '#9ACD32']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+
+            // Top Products Chart
+            const productsCtx = document.getElementById('topProductsChart').getContext('2d');
+            new Chart(productsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Product A', 'Product B', 'Product C', 'Product D', 'Product E'],
+                    datasets: [{
+                        label: 'Sales',
+                        data: [45, 38, 32, 28, 22],
+                        backgroundColor: '#6B8E23'
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function displayRecentInvoices() {
+            const tbody = document.getElementById('recentInvoicesBody');
+            if (invoices.length === 0) return;
+
+            tbody.innerHTML = '';
+            invoices.slice(0, 5).forEach(invoice => {
+                const row = tbody.insertRow();
+                const statusClass = invoice.paymentStatus === 'paid' ? 'badge-success' : 
+                                  invoice.paymentStatus === 'partial' ? 'badge-warning' : 'badge-danger';
+                row.innerHTML = `
+                    <td>${invoice.invoiceNumber}</td>
+                    <td>${invoice.customer.name}</td>
+                    <td>${new Date(invoice.date).toLocaleDateString('en-IN')}</td>
+                    <td>${formatCurrency(invoice.grandTotal)}</td>
+                    <td><span class="badge ${statusClass}">${invoice.paymentStatus}</span></td>
+                `;
+            });
+        }
+
+        function displayTopCustomers() {
+            const tbody = document.getElementById('topCustomersBody');
+            if (customers.length === 0) return;
+
+            tbody.innerHTML = '';
+            customers.slice(0, 5).forEach(customer => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>${customer.name}</td>
+                    <td>${customer.totalPurchase || 0}</td>
+                    <td>${formatCurrency(customer.totalPurchase || 0)}</td>
+                `;
+            });
+        }
+
+        function displayExpenseCategories() {
+            const categories = {
+                rent: 0,
+                salary: 0,
+                utilities: 0,
+                other: 0
+            };
+
+            expenses.forEach(exp => {
+                if (categories.hasOwnProperty(exp.category)) {
+                    categories[exp.category] += exp.amount;
+                }
+            });
+
+            document.getElementById('rentExpense').textContent = formatCurrency(categories.rent);
+            document.getElementById('salaryExpense').textContent = formatCurrency(categories.salary);
+            document.getElementById('utilitiesExpense').textContent = formatCurrency(categories.utilities);
+            document.getElementById('otherExpense').textContent = formatCurrency(categories.other);
+        }
+
+        function openExpenseModal() {
+            console.log('Opening expense modal...');
+            const modal = document.getElementById('expenseModal');
+            if (modal) {
+                modal.style.display = 'flex';
+                console.log('Modal opened successfully');
+            } else {
+                console.error('Modal element not found!');
+                alert('Error: Modal not found. Please refresh the page.');
+            }
+        }
+
+        function closeExpenseModal() {
+            const modal = document.getElementById('expenseModal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+            const form = document.getElementById('expenseForm');
+            if (form) {
+                form.reset();
+            }
+        }
+
+        function saveExpense(e) {
+            e.preventDefault();
+            
+            console.log('Saving expense...');
+
+            try {
+                const category = document.getElementById('expenseCategory');
+                const amount = document.getElementById('expenseAmount');
+                const date = document.getElementById('expenseDate');
+                const description = document.getElementById('expenseDescription');
+
+                if (!category || !amount || !date) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+
+                const expenseData = {
+                    category: category.value,
+                    amount: parseFloat(amount.value),
+                    date: date.value,
+                    description: description ? description.value : '',
+                    createdAt: new Date().toISOString()
+                };
+
+                if (isNaN(expenseData.amount) || expenseData.amount <= 0) {
+                    alert('Please enter a valid amount');
+                    return;
+                }
+
+                console.log('Expense data:', expenseData);
+
+                const allExpenses = JSON.parse(localStorage.getItem('expenses') || '[]');
+                allExpenses.push(expenseData);
+                localStorage.setItem('expenses', JSON.stringify(allExpenses));
+
+                console.log('Expense saved to localStorage');
+
+                closeExpenseModal();
+                alert('✅ Expense added successfully!');
+                
+                // Reload page to update stats
+                setTimeout(() => {
+                    location.reload();
+                }, 500);
+            } catch (error) {
+                console.error('Error saving expense:', error);
+                alert('Error saving expense: ' + error.message);
+            }
+        }
+
+        function downloadReport() {
+            alert('Report download feature - PDF generation coming soon!');
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('expenseModal');
+            if (event.target === modal) {
+                closeExpenseModal();
+            }
+        };
+    </script>
+</body>
+</html>

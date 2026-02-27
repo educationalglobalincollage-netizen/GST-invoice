@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Invoice - InvoiceHub Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body class="app-page">
+    <div class="app-container">
+        <!-- Sidebar (same as dashboard) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <div class="logo-icon">📊</div>
+                    <span class="logo-text">InvoiceHub</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+                <a href="invoice.html" class="nav-item active">
+                    <span class="nav-icon">📄</span>
+                    <span class="nav-label">Invoices</span>
+                </a>
+                <a href="customers.html" class="nav-item">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-label">Customers</span>
+                </a>
+                <a href="products.html" class="nav-item">
+                    <span class="nav-icon">📦</span>
+                    <span class="nav-label">Products</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Reports</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Demo User</div>
+                        <div class="user-email" id="userEmail">demo@business.com</div>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="page-header">
+                <div class="header-left">
+                    <h1 class="page-title">Create Invoice</h1>
+                    <p class="page-subtitle">Generate GST-compliant invoices</p>
+                </div>
+                <div class="header-right">
+                    <button class="btn-secondary" onclick="window.location.reload()">
+                        <span>🔄</span> Reset
+                    </button>
+                </div>
+            </header>
+
+            <div class="invoice-container">
+                <!-- Invoice Form -->
+                <div class="invoice-form-section">
+                    <div class="form-card">
+                        <h3 class="form-section-title">Company Details</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Company Name *</label>
+                                <input type="text" id="companyName" placeholder="Your Company Name">
+                            </div>
+                            <div class="form-group">
+                                <label>GSTIN *</label>
+                                <input type="text" id="companyGSTIN" placeholder="22AAAAA0000A1Z5">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Address *</label>
+                                <input type="text" id="companyAddress" placeholder="Company Address">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="companyPhone" placeholder="+91 1234567890">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="companyEmail" placeholder="company@example.com">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-card">
+                        <h3 class="form-section-title">Customer Details</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Customer Name *</label>
+                                <input type="text" id="customerName" placeholder="Customer Name" list="customerList">
+                                <datalist id="customerList"></datalist>
+                            </div>
+                            <div class="form-group">
+                                <label>Customer GSTIN</label>
+                                <input type="text" id="customerGSTIN" placeholder="Optional">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Address</label>
+                                <input type="text" id="customerAddress" placeholder="Customer Address">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="customerPhone" placeholder="+91 9876543210">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="customerEmail" placeholder="customer@example.com">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-card">
+                        <h3 class="form-section-title">Invoice Information</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Invoice Number *</label>
+                                <input type="text" id="invoiceNumber" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Invoice Date *</label>
+                                <input type="date" id="invoiceDate">
+                            </div>
+                            <div class="form-group">
+                                <label>Due Date</label>
+                                <input type="date" id="dueDate">
+                            </div>
+                            <div class="form-group">
+                                <label>Payment Status</label>
+                                <select id="paymentStatus">
+                                    <option value="unpaid">Unpaid</option>
+                                    <option value="paid">Paid</option>
+                                    <option value="partial">Partial</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-card">
+                        <div class="items-header">
+                            <h3 class="form-section-title">Items</h3>
+                            <button class="btn-primary" id="addItemBtn">
+                                <span>➕</span> Add Item
+                            </button>
+                        </div>
+                        <div class="items-table-container">
+                            <table class="items-table" id="itemsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Item Name</th>
+                                        <th>Qty</th>
+                                        <th>Rate (₹)</th>
+                                        <th>GST %</th>
+                                        <th>Amount (₹)</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="itemsTableBody">
+                                    <!-- Items will be added here dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="form-card">
+                        <h3 class="form-section-title">Additional Details</h3>
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label>Discount (₹)</label>
+                                <input type="number" id="discount" value="0" min="0" step="0.01">
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Notes</label>
+                                <textarea id="invoiceNotes" rows="3" placeholder="Terms and conditions, payment details, etc."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Invoice Preview -->
+                <div class="invoice-preview-section">
+                    <div class="preview-sticky">
+                        <div class="preview-card" id="invoicePreview">
+                            <div class="invoice-header">
+                                <div class="invoice-company">
+                                    <div class="company-logo">📊</div>
+                                    <div class="company-info">
+                                        <h2 id="previewCompanyName">Your Company</h2>
+                                        <p id="previewCompanyGSTIN">GSTIN: -</p>
+                                        <p id="previewCompanyAddress">-</p>
+                                        <p id="previewCompanyContact">-</p>
+                                    </div>
+                                </div>
+                                <div class="invoice-meta">
+                                    <h1>INVOICE</h1>
+                                    <div class="invoice-details">
+                                        <p><strong>Invoice #:</strong> <span id="previewInvoiceNumber">-</span></p>
+                                        <p><strong>Date:</strong> <span id="previewInvoiceDate">-</span></p>
+                                        <p><strong>Due Date:</strong> <span id="previewDueDate">-</span></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="invoice-customer">
+                                <div class="customer-section">
+                                    <h4>Bill To:</h4>
+                                    <p class="customer-name" id="previewCustomerName">-</p>
+                                    <p id="previewCustomerGSTIN">-</p>
+                                    <p id="previewCustomerAddress">-</p>
+                                    <p id="previewCustomerContact">-</p>
+                                </div>
+                            </div>
+
+                            <div class="invoice-items">
+                                <table class="preview-table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Item</th>
+                                            <th>Qty</th>
+                                            <th>Rate</th>
+                                            <th>GST</th>
+                                            <th>Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="previewItemsBody">
+                                        <tr>
+                                            <td colspan="6" class="empty-state">No items added</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="invoice-totals">
+                                <div class="totals-grid">
+                                    <div class="total-row">
+                                        <span>Subtotal:</span>
+                                        <span id="previewSubtotal">₹0.00</span>
+                                    </div>
+                                    <div class="total-row">
+                                        <span>CGST:</span>
+                                        <span id="previewCGST">₹0.00</span>
+                                    </div>
+                                    <div class="total-row">
+                                        <span>SGST:</span>
+                                        <span id="previewSGST">₹0.00</span>
+                                    </div>
+                                    <div class="total-row">
+                                        <span>Discount:</span>
+                                        <span id="previewDiscount">₹0.00</span>
+                                    </div>
+                                    <div class="total-row grand-total">
+                                        <span>Grand Total:</span>
+                                        <span id="previewGrandTotal">₹0.00</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="invoice-notes" id="previewNotesSection" style="display: none;">
+                                <h4>Notes:</h4>
+                                <p id="previewNotes"></p>
+                            </div>
+
+                            <div class="invoice-footer">
+                                <p>Thank you for your business!</p>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn-primary btn-full" id="generateInvoiceBtn">
+                                <span>💾</span> Save Invoice
+                            </button>
+                            <button class="btn-secondary btn-full" id="downloadPDFBtn">
+                                <span>📥</span> Download PDF
+                            </button>
+                            <button class="btn-secondary btn-full" id="printInvoiceBtn">
+                                <span>🖨️</span> Print
+                            </button>
+                            <div class="share-buttons">
+                                <button class="btn-secondary" id="whatsappBtn">
+                                    <span>📱</span> WhatsApp
+                                </button>
+                                <button class="btn-secondary" id="emailBtn">
+                                    <span>✉️</span> Email
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Auth check
+        checkAuth();
+
+        // Initialize
+        let items = [];
+        let itemCounter = 1;
+
+        // Load company settings
+        loadCompanySettings();
+
+        // Set invoice number and date
+        document.getElementById('invoiceNumber').value = generateInvoiceNumber();
+        document.getElementById('invoiceDate').value = new Date().toISOString().split('T')[0];
+
+        // Load customers for autocomplete
+        loadCustomerList();
+
+        // Add first item row
+        addItemRow();
+
+        // Event listeners
+        document.getElementById('addItemBtn').addEventListener('click', addItemRow);
+        document.getElementById('generateInvoiceBtn').addEventListener('click', saveInvoice);
+        document.getElementById('downloadPDFBtn').addEventListener('click', downloadPDF);
+        document.getElementById('printInvoiceBtn').addEventListener('click', printInvoice);
+        document.getElementById('whatsappBtn').addEventListener('click', shareWhatsApp);
+        document.getElementById('emailBtn').addEventListener('click', shareEmail);
+
+        // Real-time preview updates
+        document.querySelectorAll('input, select, textarea').forEach(input => {
+            input.addEventListener('input', updatePreview);
+        });
+
+        function loadCompanySettings() {
+            const settings = JSON.parse(localStorage.getItem('companySettings') || '{}');
+            if (settings.companyName) document.getElementById('companyName').value = settings.companyName;
+            if (settings.gstin) document.getElementById('companyGSTIN').value = settings.gstin;
+            if (settings.address) document.getElementById('companyAddress').value = settings.address;
+            if (settings.phone) document.getElementById('companyPhone').value = settings.phone;
+            if (settings.email) document.getElementById('companyEmail').value = settings.email;
+            updatePreview();
+        }
+
+        function loadCustomerList() {
+            const customers = JSON.parse(localStorage.getItem('customers') || '[]');
+            const datalist = document.getElementById('customerList');
+            customers.forEach(customer => {
+                const option = document.createElement('option');
+                option.value = customer.name;
+                datalist.appendChild(option);
+            });
+        }
+
+        function generateInvoiceNumber() {
+            const invoices = JSON.parse(localStorage.getItem('invoices') || '[]');
+            const lastNumber = invoices.length > 0 ? 
+                Math.max(...invoices.map(inv => parseInt(inv.invoiceNumber.replace('INV-', '')))) : 0;
+            return 'INV-' + String(lastNumber + 1).padStart(4, '0');
+        }
+
+        function addItemRow() {
+            const tbody = document.getElementById('itemsTableBody');
+            const row = tbody.insertRow();
+            row.innerHTML = `
+                <td><input type="text" class="item-name" placeholder="Item name" list="productList"></td>
+                <td><input type="number" class="item-qty" value="1" min="1" step="1"></td>
+                <td><input type="number" class="item-rate" value="0" min="0" step="0.01"></td>
+                <td>
+                    <select class="item-gst">
+                        <option value="0">0%</option>
+                        <option value="5">5%</option>
+                        <option value="12">12%</option>
+                        <option value="18" selected>18%</option>
+                        <option value="28">28%</option>
+                    </select>
+                </td>
+                <td class="item-amount">₹0.00</td>
+                <td><button class="btn-delete" onclick="deleteItem(this)">🗑️</button></td>
+            `;
+            
+            // Add event listeners for calculation
+            row.querySelectorAll('input, select').forEach(input => {
+                input.addEventListener('input', () => {
+                    calculateItemAmount(row);
+                    updatePreview();
+                });
+            });
+        }
+
+        function deleteItem(btn) {
+            btn.closest('tr').remove();
+            updatePreview();
+        }
+
+        function calculateItemAmount(row) {
+            const qty = parseFloat(row.querySelector('.item-qty').value) || 0;
+            const rate = parseFloat(row.querySelector('.item-rate').value) || 0;
+            const amount = qty * rate;
+            row.querySelector('.item-amount').textContent = formatCurrency(amount);
+        }
+
+        function updatePreview() {
+            // Company details
+            document.getElementById('previewCompanyName').textContent = 
+                document.getElementById('companyName').value || 'Your Company';
+            document.getElementById('previewCompanyGSTIN').textContent = 
+                'GSTIN: ' + (document.getElementById('companyGSTIN').value || '-');
+            document.getElementById('previewCompanyAddress').textContent = 
+                document.getElementById('companyAddress').value || '-';
+            document.getElementById('previewCompanyContact').textContent = 
+                [document.getElementById('companyPhone').value, document.getElementById('companyEmail').value]
+                .filter(Boolean).join(' | ') || '-';
+
+            // Customer details
+            document.getElementById('previewCustomerName').textContent = 
+                document.getElementById('customerName').value || '-';
+            document.getElementById('previewCustomerGSTIN').textContent = 
+                document.getElementById('customerGSTIN').value ? 
+                'GSTIN: ' + document.getElementById('customerGSTIN').value : '';
+            document.getElementById('previewCustomerAddress').textContent = 
+                document.getElementById('customerAddress').value || '';
+            document.getElementById('previewCustomerContact').textContent = 
+                [document.getElementById('customerPhone').value, document.getElementById('customerEmail').value]
+                .filter(Boolean).join(' | ') || '';
+
+            // Invoice details
+            document.getElementById('previewInvoiceNumber').textContent = 
+                document.getElementById('invoiceNumber').value;
+            document.getElementById('previewInvoiceDate').textContent = 
+                document.getElementById('invoiceDate').value || '-';
+            document.getElementById('previewDueDate').textContent = 
+                document.getElementById('dueDate').value || '-';
+
+            // Items
+            const itemsBody = document.getElementById('previewItemsBody');
+            const rows = Array.from(document.querySelectorAll('#itemsTableBody tr'));
+            
+            if (rows.length === 0) {
+                itemsBody.innerHTML = '<tr><td colspan="6" class="empty-state">No items added</td></tr>';
+            } else {
+                itemsBody.innerHTML = '';
+                let subtotal = 0;
+                let totalGST = 0;
+
+                rows.forEach((row, index) => {
+                    const name = row.querySelector('.item-name').value;
+                    const qty = parseFloat(row.querySelector('.item-qty').value) || 0;
+                    const rate = parseFloat(row.querySelector('.item-rate').value) || 0;
+                    const gstRate = parseFloat(row.querySelector('.item-gst').value) || 0;
+                    const amount = qty * rate;
+                    const gstAmount = (amount * gstRate) / 100;
+
+                    subtotal += amount;
+                    totalGST += gstAmount;
+
+                    if (name || qty > 0 || rate > 0) {
+                        const previewRow = itemsBody.insertRow();
+                        previewRow.innerHTML = `
+                            <td>${index + 1}</td>
+                            <td>${name || '-'}</td>
+                            <td>${qty}</td>
+                            <td>₹${rate.toFixed(2)}</td>
+                            <td>${gstRate}%</td>
+                            <td>₹${amount.toFixed(2)}</td>
+                        `;
+                    }
+                });
+
+                // Calculate totals
+                const discount = parseFloat(document.getElementById('discount').value) || 0;
+                const cgst = totalGST / 2;
+                const sgst = totalGST / 2;
+                const grandTotal = subtotal + totalGST - discount;
+
+                document.getElementById('previewSubtotal').textContent = formatCurrency(subtotal);
+                document.getElementById('previewCGST').textContent = formatCurrency(cgst);
+                document.getElementById('previewSGST').textContent = formatCurrency(sgst);
+                document.getElementById('previewDiscount').textContent = formatCurrency(discount);
+                document.getElementById('previewGrandTotal').textContent = formatCurrency(grandTotal);
+            }
+
+            // Notes
+            const notes = document.getElementById('invoiceNotes').value;
+            if (notes) {
+                document.getElementById('previewNotesSection').style.display = 'block';
+                document.getElementById('previewNotes').textContent = notes;
+            } else {
+                document.getElementById('previewNotesSection').style.display = 'none';
+            }
+        }
+
+        function saveInvoice() {
+            // Validate required fields
+            if (!document.getElementById('companyName').value) {
+                alert('Please enter company name');
+                return;
+            }
+            if (!document.getElementById('customerName').value) {
+                alert('Please enter customer name');
+                return;
+            }
+
+            // Collect invoice data
+            const invoiceData = {
+                invoiceNumber: document.getElementById('invoiceNumber').value,
+                date: document.getElementById('invoiceDate').value,
+                dueDate: document.getElementById('dueDate').value,
+                paymentStatus: document.getElementById('paymentStatus').value,
+                company: {
+                    name: document.getElementById('companyName').value,
+                    gstin: document.getElementById('companyGSTIN').value,
+                    address: document.getElementById('companyAddress').value,
+                    phone: document.getElementById('companyPhone').value,
+                    email: document.getElementById('companyEmail').value
+                },
+                customer: {
+                    name: document.getElementById('customerName').value,
+                    gstin: document.getElementById('customerGSTIN').value,
+                    address: document.getElementById('customerAddress').value,
+                    phone: document.getElementById('customerPhone').value,
+                    email: document.getElementById('customerEmail').value
+                },
+                items: [],
+                discount: parseFloat(document.getElementById('discount').value) || 0,
+                notes: document.getElementById('invoiceNotes').value
+            };
+
+            // Collect items
+            let subtotal = 0;
+            let totalGST = 0;
+            document.querySelectorAll('#itemsTableBody tr').forEach(row => {
+                const name = row.querySelector('.item-name').value;
+                const qty = parseFloat(row.querySelector('.item-qty').value) || 0;
+                const rate = parseFloat(row.querySelector('.item-rate').value) || 0;
+                const gstRate = parseFloat(row.querySelector('.item-gst').value) || 0;
+                
+                if (name && qty > 0 && rate > 0) {
+                    const amount = qty * rate;
+                    const gstAmount = (amount * gstRate) / 100;
+                    subtotal += amount;
+                    totalGST += gstAmount;
+                    
+                    invoiceData.items.push({ name, qty, rate, gstRate, amount, gstAmount });
+                }
+            });
+
+            invoiceData.subtotal = subtotal;
+            invoiceData.totalGST = totalGST;
+            invoiceData.cgst = totalGST / 2;
+            invoiceData.sgst = totalGST / 2;
+            invoiceData.grandTotal = subtotal + totalGST - invoiceData.discount;
+
+            // Save to localStorage
+            const invoices = JSON.parse(localStorage.getItem('invoices') || '[]');
+            invoices.push(invoiceData);
+            localStorage.setItem('invoices', JSON.stringify(invoices));
+
+            alert('Invoice saved successfully!');
+            window.location.href = 'dashboard.html';
+        }
+
+        function downloadPDF() {
+            const element = document.getElementById('invoicePreview');
+            html2canvas(element, { scale: 2 }).then(canvas => {
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jspdf.jsPDF('p', 'mm', 'a4');
+                const imgWidth = 210;
+                const imgHeight = (canvas.height * imgWidth) / canvas.width;
+                pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight);
+                pdf.save(`Invoice-${document.getElementById('invoiceNumber').value}.pdf`);
+            });
+        }
+
+        function printInvoice() {
+            window.print();
+        }
+
+        function shareWhatsApp() {
+            const invoiceNum = document.getElementById('invoiceNumber').value;
+            const customerName = document.getElementById('customerName').value;
+            const grandTotal = document.getElementById('previewGrandTotal').textContent;
+            
+            const message = `Hi ${customerName},
+
+Your invoice ${invoiceNum} is ready!
+Amount: ${grandTotal}
+
+Thank you for your business!`;
+            
+            const phone = document.getElementById('customerPhone').value.replace(/\D/g, '');
+            const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        function shareEmail() {
+            const invoiceNum = document.getElementById('invoiceNumber').value;
+            const customerEmail = document.getElementById('customerEmail').value;
+            const grandTotal = document.getElementById('previewGrandTotal').textContent;
+            
+            const subject = `Invoice ${invoiceNum}`;
+            const body = `Dear Customer,
+
+Please find your invoice details below:
+Invoice Number: ${invoiceNum}
+Total Amount: ${grandTotal}
+
+Thank you for your business!`;
+            
+            window.location.href = `mailto:${customerEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+    </script>
+</body>
+</html>

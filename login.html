@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - InvoiceHub Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-left">
+            <div class="auth-branding">
+                <div class="logo-section">
+                    <div class="logo-icon">📊</div>
+                    <span class="logo-text">InvoiceHub Pro</span>
+                </div>
+                <h1 class="auth-title">Welcome Back</h1>
+                <p class="auth-subtitle">Access your business dashboard and manage invoices effortlessly</p>
+                <div class="auth-features">
+                    <div class="auth-feature">
+                        <span class="check-icon">✓</span>
+                        <span>GST-compliant invoicing</span>
+                    </div>
+                    <div class="auth-feature">
+                        <span class="check-icon">✓</span>
+                        <span>Real-time business insights</span>
+                    </div>
+                    <div class="auth-feature">
+                        <span class="check-icon">✓</span>
+                        <span>Secure data encryption</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="auth-right">
+            <div class="auth-form-container">
+                <div class="auth-header">
+                    <h2>Sign In / Sign Up</h2>
+                    <p>Enter your email and password to continue</p>
+                </div>
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" placeholder="Min 6 characters" required>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="remember">
+                            <span>Remember me</span>
+                        </label>
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">
+                        Continue
+                    </button>
+                    <div class="divider">
+                        <span>OR</span>
+                    </div>
+                    <button type="button" id="demoLoginBtn" class="btn-secondary btn-full">
+                        Try Demo Account
+                    </button>
+                </form>
+                <div class="auth-footer">
+                    <p class="info-text">
+                        <strong>New user?</strong> Just enter any email and password to create your account automatically!
+                    </p>
+                    <p class="info-text">
+                        <strong>Existing user?</strong> Use your registered email and password to login.
+                    </p>
+                </div>
+                <div class="demo-credentials" style="margin-top: 1rem; padding: 1rem; background: #f0f9ff; border-radius: 8px; border-left: 3px solid #0284c7;">
+                    <p class="demo-title" style="font-weight: 600; color: #0284c7; margin-bottom: 0.5rem;">🚀 Quick Start:</p>
+                    <p style="font-size: 0.875rem; margin-bottom: 0.25rem; color: #334155;">Enter <strong>ANY</strong> email and password (min 6 characters)</p>
+                    <p style="font-size: 0.875rem; margin-bottom: 0.25rem; color: #334155;">Example: <strong>myname@gmail.com</strong> / <strong>password123</strong></p>
+                    <p style="font-size: 0.75rem; margin-top: 0.5rem; color: #64748b;">Your data stays private on your device!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // Real-world authentication system
+        // Works like: Sign up on first use, Login on subsequent uses
+        
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            
+            // Validation
+            if (!email || !password) {
+                showMessage('❌ Please enter both email and password', 'error');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showMessage('❌ Please enter a valid email address', 'error');
+                return;
+            }
+            
+            // Password minimum length
+            if (password.length < 6) {
+                showMessage('❌ Password must be at least 6 characters', 'error');
+                return;
+            }
+            
+            // Get all users from localStorage
+            let users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            // Check if user exists
+            const existingUser = users.find(u => u.email === email);
+            
+            if (existingUser) {
+                // Existing user - Login
+                if (existingUser.password === password) {
+                    // Successful login
+                    loginSuccess(existingUser);
+                } else {
+                    showMessage('❌ Incorrect password. Please try again.', 'error');
+                }
+            } else {
+                // New user - Auto Sign up
+                const userName = email.split('@')[0];
+                const newUser = {
+                    email: email,
+                    password: password,
+                    name: userName.charAt(0).toUpperCase() + userName.slice(1).replace(/[^a-zA-Z]/g, ''),
+                    createdAt: new Date().toISOString(),
+                    lastLogin: new Date().toISOString()
+                };
+                
+                users.push(newUser);
+                localStorage.setItem('users', JSON.stringify(users));
+                
+                // Auto login after signup
+                loginSuccess(newUser, true);
+            }
+        });
+
+        function loginSuccess(user, isNewUser = false) {
+            // Set session
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('userEmail', user.email);
+            localStorage.setItem('userName', user.name);
+            localStorage.setItem('loginTime', new Date().getTime());
+            
+            // Update last login
+            let users = JSON.parse(localStorage.getItem('users') || '[]');
+            const userIndex = users.findIndex(u => u.email === user.email);
+            if (userIndex >= 0) {
+                users[userIndex].lastLogin = new Date().toISOString();
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+            
+            // Show success message
+            if (isNewUser) {
+                showMessage('🎉 Account created! Welcome, ' + user.name + '!', 'success');
+            } else {
+                showMessage('✅ Welcome back, ' + user.name + '!', 'success');
+            }
+            
+            // Redirect after short delay
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1000);
+        }
+
+        function showMessage(message, type) {
+            // Remove existing messages
+            const existing = document.querySelector('.auth-message');
+            if (existing) existing.remove();
+            
+            // Create message element
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'auth-message';
+            messageDiv.style.cssText = `
+                padding: 1rem;
+                margin-bottom: 1rem;
+                border-radius: 8px;
+                font-size: 0.875rem;
+                font-weight: 500;
+                ${type === 'error' ? 
+                    'background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5;' : 
+                    'background: #dcfce7; color: #166534; border: 1px solid #86efac;'}
+            `;
+            messageDiv.textContent = message;
+            
+            const form = document.getElementById('loginForm');
+            form.insertBefore(messageDiv, form.firstChild);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => messageDiv.remove(), 5000);
+        }
+
+        // Demo login button
+        document.getElementById('demoLoginBtn').addEventListener('click', function() {
+            document.getElementById('email').value = 'demo@business.com';
+            document.getElementById('password').value = 'demo123';
+            
+            // Create demo user if doesn't exist
+            let users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (!users.find(u => u.email === 'demo@business.com')) {
+                users.push({
+                    email: 'demo@business.com',
+                    password: 'demo123',
+                    name: 'Demo User',
+                    createdAt: new Date().toISOString()
+                });
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+            
+            document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+        });
+
+        // Check if already logged in
+        if (localStorage.getItem('isLoggedIn') === 'true') {
+            const userName = localStorage.getItem('userName') || 'User';
+            showMessage('Already logged in as ' + userName, 'success');
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1000);
+        }
+
+        // Show user count on load (optional - can remove if not needed)
+        window.addEventListener('load', function() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (users.length > 0) {
+                console.log(`👥 Total registered users: ${users.length}`);
+            }
+        });
+    </script>
+</body>
+</html>

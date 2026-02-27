@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - InvoiceHub Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="app-page">
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <div class="logo-icon">📊</div>
+                    <span class="logo-text">InvoiceHub</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+                <a href="invoice.html" class="nav-item">
+                    <span class="nav-icon">📄</span>
+                    <span class="nav-label">Invoices</span>
+                </a>
+                <a href="customers.html" class="nav-item">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-label">Customers</span>
+                </a>
+                <a href="products.html" class="nav-item">
+                    <span class="nav-icon">📦</span>
+                    <span class="nav-label">Products</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Reports</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Demo User</div>
+                        <div class="user-email" id="userEmail">demo@business.com</div>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="page-header">
+                <div class="header-left">
+                    <h1 class="page-title">Dashboard</h1>
+                    <p class="page-subtitle">Overview of your business performance</p>
+                </div>
+                <div class="header-right">
+                    <button class="btn-secondary">
+                        <span>📅</span> Today: <span id="currentDate"></span>
+                    </button>
+                    <a href="invoice.html" class="btn-primary">
+                        <span>➕</span> New Invoice
+                    </a>
+                </div>
+            </header>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon primary">💰</div>
+                        <span class="stat-trend positive">+12%</span>
+                    </div>
+                    <div class="stat-value" id="todaySales">₹0</div>
+                    <div class="stat-label">Today's Sales</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon success">📈</div>
+                        <span class="stat-trend positive">+8%</span>
+                    </div>
+                    <div class="stat-value" id="monthlySales">₹0</div>
+                    <div class="stat-label">Monthly Sales</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon info">📄</div>
+                        <span class="stat-count" id="invoiceCount">0</span>
+                    </div>
+                    <div class="stat-value">Total Invoices</div>
+                    <div class="stat-label">This month</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-icon warning">💸</div>
+                        <span class="stat-trend">Due</span>
+                    </div>
+                    <div class="stat-value" id="gstPayable">₹0</div>
+                    <div class="stat-label">GST Payable</div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="dashboard-grid">
+                <div class="dashboard-card chart-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Sales Overview</h3>
+                        <select class="period-select">
+                            <option>Last 7 days</option>
+                            <option>Last 30 days</option>
+                            <option>Last 3 months</option>
+                        </select>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="dashboard-card chart-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Profit Analysis</h3>
+                        <select class="period-select">
+                            <option>This month</option>
+                            <option>Last month</option>
+                            <option>This year</option>
+                        </select>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="profitChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Info Grid -->
+            <div class="info-grid">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Top Customers</h3>
+                        <a href="customers.html" class="card-link">View all →</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="customer-list" id="topCustomers">
+                            <div class="customer-item">
+                                <div class="customer-avatar">A</div>
+                                <div class="customer-info">
+                                    <div class="customer-name">Acme Corp</div>
+                                    <div class="customer-amount">₹85,000</div>
+                                </div>
+                            </div>
+                            <div class="customer-item">
+                                <div class="customer-avatar">B</div>
+                                <div class="customer-info">
+                                    <div class="customer-name">Beta Industries</div>
+                                    <div class="customer-amount">₹62,500</div>
+                                </div>
+                            </div>
+                            <div class="customer-item">
+                                <div class="customer-avatar">C</div>
+                                <div class="customer-info">
+                                    <div class="customer-name">Creative Solutions</div>
+                                    <div class="customer-amount">₹48,300</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Low Stock Alerts</h3>
+                        <a href="products.html" class="card-link">Manage →</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert-list" id="lowStockAlerts">
+                            <div class="alert-item warning">
+                                <div class="alert-icon">⚠️</div>
+                                <div class="alert-info">
+                                    <div class="alert-title">Product A</div>
+                                    <div class="alert-text">Only 5 units left</div>
+                                </div>
+                            </div>
+                            <div class="alert-item warning">
+                                <div class="alert-icon">⚠️</div>
+                                <div class="alert-info">
+                                    <div class="alert-title">Product B</div>
+                                    <div class="alert-text">Only 3 units left</div>
+                                </div>
+                            </div>
+                            <div class="alert-item success">
+                                <div class="alert-icon">✓</div>
+                                <div class="alert-info">
+                                    <div class="alert-title">All others</div>
+                                    <div class="alert-text">Stock levels healthy</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3 class="card-title">Recent Activity</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon">📄</div>
+                                <div class="activity-info">
+                                    <div class="activity-text">Invoice #1234 created</div>
+                                    <div class="activity-time">2 hours ago</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">💰</div>
+                                <div class="activity-info">
+                                    <div class="activity-text">Payment received ₹25,000</div>
+                                    <div class="activity-time">5 hours ago</div>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">👥</div>
+                                <div class="activity-info">
+                                    <div class="activity-text">New customer added</div>
+                                    <div class="activity-time">1 day ago</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card ai-insights">
+                    <div class="card-header">
+                        <h3 class="card-title">🤖 AI Insights</h3>
+                        <span class="badge-new">BETA</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="insight-item">
+                            <div class="insight-icon">📈</div>
+                            <p>Sales are 15% higher than last month. Great work!</p>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-icon">💡</div>
+                            <p>Consider restocking Product A - it's selling faster than usual.</p>
+                        </div>
+                        <div class="insight-item">
+                            <div class="insight-icon">🎯</div>
+                            <p>You're on track to exceed monthly target by 8%.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Auth check
+        checkAuth();
+
+        // Display user info
+        const userName = localStorage.getItem('userName') || 'Demo User';
+        const userEmail = localStorage.getItem('userEmail') || 'demo@business.com';
+        document.getElementById('userName').textContent = userName;
+        document.getElementById('userEmail').textContent = userEmail;
+
+        // Display current date
+        const today = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+        document.getElementById('currentDate').textContent = today;
+
+        // Calculate and display stats
+        displayDashboardStats();
+
+        // Initialize charts
+        initializeSalesChart();
+        initializeProfitChart();
+
+        // Logout handler
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+
+        function displayDashboardStats() {
+            const invoices = JSON.parse(localStorage.getItem('invoices') || '[]');
+            const products = JSON.parse(localStorage.getItem('products') || '[]');
+            
+            // Calculate today's sales
+            const today = new Date().toDateString();
+            const todaySales = invoices
+                .filter(inv => new Date(inv.date).toDateString() === today)
+                .reduce((sum, inv) => sum + (inv.grandTotal || 0), 0);
+            
+            // Calculate monthly sales
+            const currentMonth = new Date().getMonth();
+            const monthlySales = invoices
+                .filter(inv => new Date(inv.date).getMonth() === currentMonth)
+                .reduce((sum, inv) => sum + (inv.grandTotal || 0), 0);
+            
+            // Calculate GST payable
+            const gstPayable = invoices
+                .reduce((sum, inv) => sum + (inv.totalGST || 0), 0);
+            
+            document.getElementById('todaySales').textContent = formatCurrency(todaySales);
+            document.getElementById('monthlySales').textContent = formatCurrency(monthlySales);
+            document.getElementById('invoiceCount').textContent = invoices.length;
+            document.getElementById('gstPayable').textContent = formatCurrency(gstPayable);
+        }
+
+        function initializeSalesChart() {
+            const ctx = document.getElementById('salesChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Sales (₹)',
+                        data: [12000, 19000, 15000, 25000, 22000, 30000, 28000],
+                        borderColor: '#6B8E23',
+                        backgroundColor: 'rgba(107, 142, 35, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '₹' + (value/1000) + 'k';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function initializeProfitChart() {
+            const ctx = document.getElementById('profitChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+                    datasets: [{
+                        label: 'Profit (₹)',
+                        data: [8500, 12300, 9800, 15400],
+                        backgroundColor: '#6B8E23'
+                    }, {
+                        label: 'Expenses (₹)',
+                        data: [3500, 4200, 3800, 5100],
+                        backgroundColor: '#D3D3D3'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '₹' + (value/1000) + 'k';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

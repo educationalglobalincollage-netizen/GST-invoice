@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - InvoiceHub Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="app-page">
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <div class="logo-icon">📊</div>
+                    <span class="logo-text">InvoiceHub</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+                <a href="invoice.html" class="nav-item">
+                    <span class="nav-icon">📄</span>
+                    <span class="nav-label">Invoices</span>
+                </a>
+                <a href="customers.html" class="nav-item">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-label">Customers</span>
+                </a>
+                <a href="products.html" class="nav-item active">
+                    <span class="nav-icon">📦</span>
+                    <span class="nav-label">Products</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Reports</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName"></div>
+                        <div class="user-email" id="userEmail"></div>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="page-header">
+                <div class="header-left">
+                    <h1 class="page-title">Products</h1>
+                    <p class="page-subtitle">Manage your inventory and pricing</p>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <input type="text" id="searchProduct" placeholder="Search products...">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    <button class="btn-primary" id="addProductBtn">
+                        <span>➕</span> Add Product
+                    </button>
+                </div>
+            </header>
+
+            <div class="products-stats">
+                <div class="stat-card-small">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalProducts">0</div>
+                        <div class="stat-label">Total Products</div>
+                    </div>
+                </div>
+                <div class="stat-card-small">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="inventoryValue">₹0</div>
+                        <div class="stat-label">Inventory Value</div>
+                    </div>
+                </div>
+                <div class="stat-card-small">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="lowStockCount">0</div>
+                        <div class="stat-label">Low Stock Items</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="data-table-card">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>SKU/Barcode</th>
+                            <th>Price</th>
+                            <th>GST Rate</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <tr class="empty-state-row">
+                            <td colspan="7">
+                                <div class="empty-state">
+                                    <div class="empty-icon">📦</div>
+                                    <p>No products yet. Add your first product to get started!</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Product</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form id="productForm" class="modal-form">
+                <input type="hidden" id="productId">
+                <div class="form-group">
+                    <label>Product Name *</label>
+                    <input type="text" id="productNameInput" required>
+                </div>
+                <div class="form-group">
+                    <label>SKU/Barcode</label>
+                    <input type="text" id="productSKUInput" placeholder="Optional">
+                </div>
+                <div class="form-group">
+                    <label>Price (₹) *</label>
+                    <input type="number" id="productPriceInput" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label>GST Rate *</label>
+                    <select id="productGSTInput" required>
+                        <option value="0">0%</option>
+                        <option value="5">5%</option>
+                        <option value="12">12%</option>
+                        <option value="18" selected>18%</option>
+                        <option value="28">28%</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Stock Quantity *</label>
+                    <input type="number" id="productStockInput" min="0" value="0" required>
+                </div>
+                <div class="form-group">
+                    <label>Low Stock Alert Level</label>
+                    <input type="number" id="productLowStockInput" min="0" value="10">
+                </div>
+                <div class="form-group full-width">
+                    <label>Description</label>
+                    <textarea id="productDescInput" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" id="cancelBtn">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuth();
+
+        let products = JSON.parse(localStorage.getItem('products') || '[]');
+        let editingIndex = -1;
+
+        // Initialize
+        displayProducts();
+        updateStats();
+
+        // Event listeners
+        document.getElementById('addProductBtn').addEventListener('click', () => openModal());
+        document.getElementById('closeModal').addEventListener('click', closeModal);
+        document.getElementById('cancelBtn').addEventListener('click', closeModal);
+        document.getElementById('productForm').addEventListener('submit', saveProduct);
+        document.getElementById('searchProduct').addEventListener('input', searchProducts);
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+
+        function openModal(index = -1) {
+            editingIndex = index;
+            const modal = document.getElementById('productModal');
+            
+            if (index >= 0) {
+                document.getElementById('modalTitle').textContent = 'Edit Product';
+                const product = products[index];
+                document.getElementById('productId').value = index;
+                document.getElementById('productNameInput').value = product.name;
+                document.getElementById('productSKUInput').value = product.sku || '';
+                document.getElementById('productPriceInput').value = product.price;
+                document.getElementById('productGSTInput').value = product.gstRate;
+                document.getElementById('productStockInput').value = product.stock;
+                document.getElementById('productLowStockInput').value = product.lowStockLevel || 10;
+                document.getElementById('productDescInput').value = product.description || '';
+            } else {
+                document.getElementById('modalTitle').textContent = 'Add Product';
+                document.getElementById('productForm').reset();
+            }
+            
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+            document.getElementById('productForm').reset();
+            editingIndex = -1;
+        }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            
+            const productData = {
+                name: document.getElementById('productNameInput').value,
+                sku: document.getElementById('productSKUInput').value,
+                price: parseFloat(document.getElementById('productPriceInput').value),
+                gstRate: parseInt(document.getElementById('productGSTInput').value),
+                stock: parseInt(document.getElementById('productStockInput').value),
+                lowStockLevel: parseInt(document.getElementById('productLowStockInput').value),
+                description: document.getElementById('productDescInput').value,
+                createdAt: editingIndex >= 0 ? products[editingIndex].createdAt : new Date().toISOString()
+            };
+
+            if (editingIndex >= 0) {
+                products[editingIndex] = productData;
+            } else {
+                products.push(productData);
+            }
+
+            localStorage.setItem('products', JSON.stringify(products));
+            displayProducts();
+            updateStats();
+            closeModal();
+        }
+
+        function displayProducts(filteredProducts = null) {
+            const productsToDisplay = filteredProducts || products;
+            const tbody = document.getElementById('productsTableBody');
+            
+            if (productsToDisplay.length === 0) {
+                tbody.innerHTML = `
+                    <tr class="empty-state-row">
+                        <td colspan="7">
+                            <div class="empty-state">
+                                <div class="empty-icon">📦</div>
+                                <p>No products found</p>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = '';
+            productsToDisplay.forEach((product, index) => {
+                const isLowStock = product.stock <= (product.lowStockLevel || 10);
+                const stockStatus = product.stock === 0 ? 'Out of Stock' : 
+                                  isLowStock ? 'Low Stock' : 'In Stock';
+                const statusClass = product.stock === 0 ? 'badge-danger' : 
+                                  isLowStock ? 'badge-warning' : 'badge-success';
+                
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td>
+                        <div class="product-cell">
+                            <div class="product-icon">📦</div>
+                            <div>
+                                <div class="product-name">${product.name}</div>
+                                <div class="product-desc">${product.description || '-'}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${product.sku || '-'}</td>
+                    <td>${formatCurrency(product.price)}</td>
+                    <td><span class="badge badge-info">${product.gstRate}%</span></td>
+                    <td>${product.stock} units</td>
+                    <td><span class="badge ${statusClass}">${stockStatus}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-icon" onclick="openModal(${index})" title="Edit">✏️</button>
+                            <button class="btn-icon" onclick="deleteProduct(${index})" title="Delete">🗑️</button>
+                        </div>
+                    </td>
+                `;
+            });
+        }
+
+        function deleteProduct(index) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                products.splice(index, 1);
+                localStorage.setItem('products', JSON.stringify(products));
+                displayProducts();
+                updateStats();
+            }
+        }
+
+        function searchProducts(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const filtered = products.filter(product => 
+                product.name.toLowerCase().includes(searchTerm) ||
+                (product.sku && product.sku.toLowerCase().includes(searchTerm)) ||
+                (product.description && product.description.toLowerCase().includes(searchTerm))
+            );
+            displayProducts(filtered);
+        }
+
+        function updateStats() {
+            const totalProducts = products.length;
+            const inventoryValue = products.reduce((sum, p) => sum + (p.price * p.stock), 0);
+            const lowStockCount = products.filter(p => p.stock <= (p.lowStockLevel || 10)).length;
+
+            document.getElementById('totalProducts').textContent = totalProducts;
+            document.getElementById('inventoryValue').textContent = formatCurrency(inventoryValue);
+            document.getElementById('lowStockCount').textContent = lowStockCount;
+        }
+
+        // Make functions global for onclick handlers
+        window.openModal = openModal;
+        window.deleteProduct = deleteProduct;
+    </script>
+</body>
+</html>

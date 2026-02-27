@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - InvoiceHub Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="app-page">
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-section">
+                    <div class="logo-icon">📊</div>
+                    <span class="logo-text">InvoiceHub</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">🏠</span>
+                    <span class="nav-label">Dashboard</span>
+                </a>
+                <a href="invoice.html" class="nav-item">
+                    <span class="nav-icon">📄</span>
+                    <span class="nav-label">Invoices</span>
+                </a>
+                <a href="customers.html" class="nav-item">
+                    <span class="nav-icon">👥</span>
+                    <span class="nav-label">Customers</span>
+                </a>
+                <a href="products.html" class="nav-item">
+                    <span class="nav-icon">📦</span>
+                    <span class="nav-label">Products</span>
+                </a>
+                <a href="reports.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-label">Reports</span>
+                </a>
+                <a href="settings.html" class="nav-item active">
+                    <span class="nav-icon">⚙️</span>
+                    <span class="nav-label">Settings</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-info">
+                        <div class="user-name" id="userName">Demo User</div>
+                        <div class="user-email" id="userEmail">demo@business.com</div>
+                    </div>
+                </div>
+                <button class="btn-logout" id="logoutBtn">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="page-header">
+                <div class="header-left">
+                    <h1 class="page-title">Settings</h1>
+                    <p class="page-subtitle">Configure your business preferences</p>
+                </div>
+            </header>
+
+            <div class="settings-container">
+                <!-- Company Information -->
+                <div class="settings-card">
+                    <div class="settings-header">
+                        <h3>Company Information</h3>
+                        <p>Update your business details for invoices</p>
+                    </div>
+                    <form id="companyForm" class="settings-form">
+                        <div class="form-group">
+                            <label>Company Logo</label>
+                            <div class="logo-upload">
+                                <div class="logo-preview" id="logoPreview">
+                                    <span class="logo-placeholder">📊</span>
+                                </div>
+                                <div class="logo-actions">
+                                    <input type="file" id="logoInput" accept="image/*" style="display: none;">
+                                    <button type="button" class="btn-secondary" onclick="document.getElementById('logoInput').click()">
+                                        Upload Logo
+                                    </button>
+                                    <button type="button" class="btn-secondary" id="removeLogo">
+                                        Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Company Name *</label>
+                                <input type="text" id="companyName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>GSTIN *</label>
+                                <input type="text" id="gstin" placeholder="22AAAAA0000A1Z5" required>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Address *</label>
+                                <input type="text" id="address" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="phone" placeholder="+91 1234567890">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="email" placeholder="company@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Website</label>
+                                <input type="url" id="website" placeholder="https://yourcompany.com">
+                            </div>
+                            <div class="form-group">
+                                <label>PAN Number</label>
+                                <input type="text" id="pan" placeholder="ABCDE1234F">
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">
+                                <span>💾</span> Save Company Details
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Appearance Settings -->
+                <div class="settings-card">
+                    <div class="settings-header">
+                        <h3>Appearance</h3>
+                        <p>Customize the look and feel of your dashboard</p>
+                    </div>
+                    <div class="settings-form">
+                        <div class="settings-row">
+                            <div class="settings-item">
+                                <div class="settings-info">
+                                    <h4>Dark Mode</h4>
+                                    <p>Switch between light and dark theme</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="darkModeToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="settings-row">
+                            <div class="settings-item">
+                                <div class="settings-info">
+                                    <h4>Compact View</h4>
+                                    <p>Reduce spacing for more content</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="compactViewToggle">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Invoice Settings -->
+                <div class="settings-card">
+                    <div class="settings-header">
+                        <h3>Invoice Preferences</h3>
+                        <p>Configure default invoice settings</p>
+                    </div>
+                    <form id="invoiceSettingsForm" class="settings-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Invoice Prefix</label>
+                                <input type="text" id="invoicePrefix" value="INV" placeholder="INV">
+                            </div>
+                            <div class="form-group">
+                                <label>Next Invoice Number</label>
+                                <input type="number" id="nextInvoiceNumber" value="1" min="1">
+                            </div>
+                            <div class="form-group">
+                                <label>Default Payment Terms (days)</label>
+                                <input type="number" id="paymentTerms" value="30" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Currency</label>
+                                <select id="currency">
+                                    <option value="INR" selected>₹ INR - Indian Rupee</option>
+                                    <option value="USD">$ USD - US Dollar</option>
+                                    <option value="EUR">€ EUR - Euro</option>
+                                </select>
+                            </div>
+                            <div class="form-group full-width">
+                                <label>Default Terms & Conditions</label>
+                                <textarea id="defaultTerms" rows="3" placeholder="Enter default terms and conditions for invoices"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">
+                                <span>💾</span> Save Invoice Settings
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Notification Settings -->
+                <div class="settings-card">
+                    <div class="settings-header">
+                        <h3>Notifications</h3>
+                        <p>Manage your notification preferences</p>
+                    </div>
+                    <div class="settings-form">
+                        <div class="settings-row">
+                            <div class="settings-item">
+                                <div class="settings-info">
+                                    <h4>Email Notifications</h4>
+                                    <p>Receive email updates for important events</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="emailNotifications" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="settings-row">
+                            <div class="settings-item">
+                                <div class="settings-info">
+                                    <h4>Low Stock Alerts</h4>
+                                    <p>Get notified when products are running low</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="lowStockAlerts" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="settings-row">
+                            <div class="settings-item">
+                                <div class="settings-info">
+                                    <h4>Payment Reminders</h4>
+                                    <p>Automatic reminders for pending payments</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="paymentReminders" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Management -->
+                <div class="settings-card">
+                    <div class="settings-header">
+                        <h3>Data Management</h3>
+                        <p>Backup and manage your business data</p>
+                    </div>
+                    <div class="settings-form">
+                        <div class="data-actions">
+                            <button class="btn-primary" id="backupDataBtn">
+                                <span>💾</span> Backup All Data
+                            </button>
+                            <button class="btn-secondary" id="importDataBtn">
+                                <span>📥</span> Import Data
+                            </button>
+                            <button class="btn-secondary" id="exportDataBtn">
+                                <span>📤</span> Export to CSV
+                            </button>
+                        </div>
+                        <div class="danger-zone">
+                            <h4>Danger Zone</h4>
+                            <p>Permanently delete all your data. This action cannot be undone.</p>
+                            <button class="btn-danger" id="clearDataBtn">
+                                <span>🗑️</span> Clear All Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Features (Beta) -->
+                <div class="settings-card">
+                    <div class="settings-header">
+                        <h3>AI Features <span class="badge-new">BETA</span></h3>
+                        <p>Enable experimental AI-powered features</p>
+                    </div>
+                    <div class="settings-form">
+                        <div class="settings-row">
+                            <div class="settings-item">
+                                <div class="settings-info">
+                                    <h4>AI Sales Predictions</h4>
+                                    <p>Get AI-powered sales forecasts and insights</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="aiPredictions">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="settings-row">
+                            <div class="settings-item">
+                                <div class="settings-info">
+                                    <h4>Smart Suggestions</h4>
+                                    <p>Receive AI suggestions for business optimization</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="aiSuggestions">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="settings-row">
+                            <div class="settings-item">
+                                <div class="settings-info">
+                                    <h4>Voice Commands (Coming Soon)</h4>
+                                    <p>Create invoices using voice input</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="voiceCommands" disabled>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        checkAuth();
+
+        // Load existing settings
+        loadSettings();
+
+        // Event listeners
+        document.getElementById('companyForm').addEventListener('submit', saveCompanySettings);
+        document.getElementById('invoiceSettingsForm').addEventListener('submit', saveInvoiceSettings);
+        document.getElementById('logoInput').addEventListener('change', uploadLogo);
+        document.getElementById('removeLogo').addEventListener('click', removeLogo);
+        document.getElementById('darkModeToggle').addEventListener('change', toggleDarkMode);
+        document.getElementById('backupDataBtn').addEventListener('click', backupData);
+        document.getElementById('exportDataBtn').addEventListener('click', exportData);
+        document.getElementById('clearDataBtn').addEventListener('click', clearAllData);
+        document.getElementById('logoutBtn').addEventListener('click', logout);
+
+        function loadSettings() {
+            const settings = JSON.parse(localStorage.getItem('companySettings') || '{}');
+            
+            if (settings.companyName) document.getElementById('companyName').value = settings.companyName;
+            if (settings.gstin) document.getElementById('gstin').value = settings.gstin;
+            if (settings.address) document.getElementById('address').value = settings.address;
+            if (settings.phone) document.getElementById('phone').value = settings.phone;
+            if (settings.email) document.getElementById('email').value = settings.email;
+            if (settings.website) document.getElementById('website').value = settings.website;
+            if (settings.pan) document.getElementById('pan').value = settings.pan;
+            if (settings.logo) {
+                document.getElementById('logoPreview').innerHTML = `<img src="${settings.logo}" alt="Logo">`;
+            }
+
+            // Load invoice settings
+            const invoiceSettings = JSON.parse(localStorage.getItem('invoiceSettings') || '{}');
+            if (invoiceSettings.prefix) document.getElementById('invoicePrefix').value = invoiceSettings.prefix;
+            if (invoiceSettings.nextNumber) document.getElementById('nextInvoiceNumber').value = invoiceSettings.nextNumber;
+            if (invoiceSettings.paymentTerms) document.getElementById('paymentTerms').value = invoiceSettings.paymentTerms;
+            if (invoiceSettings.currency) document.getElementById('currency').value = invoiceSettings.currency;
+            if (invoiceSettings.defaultTerms) document.getElementById('defaultTerms').value = invoiceSettings.defaultTerms;
+
+            // Load appearance settings
+            const darkMode = localStorage.getItem('darkMode') === 'true';
+            document.getElementById('darkModeToggle').checked = darkMode;
+            if (darkMode) document.body.classList.add('dark-mode');
+        }
+
+        function saveCompanySettings(e) {
+            e.preventDefault();
+            
+            const settings = {
+                companyName: document.getElementById('companyName').value,
+                gstin: document.getElementById('gstin').value,
+                address: document.getElementById('address').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                website: document.getElementById('website').value,
+                pan: document.getElementById('pan').value,
+                logo: localStorage.getItem('companyLogo') || ''
+            };
+
+            localStorage.setItem('companySettings', JSON.stringify(settings));
+            alert('Company settings saved successfully!');
+        }
+
+        function saveInvoiceSettings(e) {
+            e.preventDefault();
+            
+            const settings = {
+                prefix: document.getElementById('invoicePrefix').value,
+                nextNumber: parseInt(document.getElementById('nextInvoiceNumber').value),
+                paymentTerms: parseInt(document.getElementById('paymentTerms').value),
+                currency: document.getElementById('currency').value,
+                defaultTerms: document.getElementById('defaultTerms').value
+            };
+
+            localStorage.setItem('invoiceSettings', JSON.stringify(settings));
+            alert('Invoice settings saved successfully!');
+        }
+
+        function uploadLogo(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const logoData = e.target.result;
+                    localStorage.setItem('companyLogo', logoData);
+                    document.getElementById('logoPreview').innerHTML = `<img src="${logoData}" alt="Logo">`;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function removeLogo() {
+            localStorage.removeItem('companyLogo');
+            document.getElementById('logoPreview').innerHTML = '<span class="logo-placeholder">📊</span>';
+        }
+
+        function toggleDarkMode(e) {
+            const isDark = e.target.checked;
+            localStorage.setItem('darkMode', isDark);
+            document.body.classList.toggle('dark-mode', isDark);
+        }
+
+        function backupData() {
+            const backup = {
+                invoices: JSON.parse(localStorage.getItem('invoices') || '[]'),
+                customers: JSON.parse(localStorage.getItem('customers') || '[]'),
+                products: JSON.parse(localStorage.getItem('products') || '[]'),
+                expenses: JSON.parse(localStorage.getItem('expenses') || '[]'),
+                settings: JSON.parse(localStorage.getItem('companySettings') || '{}'),
+                timestamp: new Date().toISOString()
+            };
+
+            const dataStr = JSON.stringify(backup, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `invoicehub-backup-${new Date().toISOString().split('T')[0]}.json`;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function exportData() {
+            alert('CSV export feature coming soon!');
+        }
+
+        function clearAllData() {
+            if (confirm('Are you sure? This will permanently delete ALL your data including invoices, customers, and products. This action cannot be undone!')) {
+                if (confirm('Final confirmation: Delete everything?')) {
+                    localStorage.clear();
+                    alert('All data cleared successfully!');
+                    window.location.href = 'login.html';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
